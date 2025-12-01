@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LA PAMPARA JOYAS - Próximamente</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: #000;
+            color: #fff;
+            overflow: hidden;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .background-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, #fff 2px, #fff 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, #fff 2px, #fff 4px);
+            pointer-events: none;
+        }
+
+        .accent-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 45, 85, 0.15) 0%, transparent 70%);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .accent-circle:nth-child(1) {
+            width: 400px;
+            height: 400px;
+            top: 10%;
+            left: 5%;
+        }
+
+        .accent-circle:nth-child(2) {
+            width: 300px;
+            height: 300px;
+            bottom: 15%;
+            right: 10%;
+            animation-delay: 4s;
+        }
+
+        .accent-circle:nth-child(3) {
+            width: 200px;
+            height: 200px;
+            top: 50%;
+            right: 20%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0) scale(1);
+                opacity: 0.15;
+            }
+            50% { 
+                transform: translateY(-40px) scale(1.1);
+                opacity: 0.25;
+            }
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            z-index: 10;
+            max-width: 800px;
+        }
+
+        .logo {
+            font-size: 4.5em;
+            font-weight: 300;
+            letter-spacing: 20px;
+            margin-bottom: 15px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            letter-spacing: 10px;
+            color: #ff2d55;
+            margin-bottom: 60px;
+            font-weight: 300;
+            animation: fadeInDown 1s ease-out 0.2s backwards;
+        }
+
+        .coming-soon {
+            font-size: 2em;
+            font-weight: 300;
+            letter-spacing: 8px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        .message {
+            font-size: 1em;
+            color: #999;
+            letter-spacing: 2px;
+            line-height: 1.8;
+            margin-bottom: 60px;
+            font-weight: 300;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 60px;
+            animation: fadeInUp 1s ease-out 0.8s backwards;
+        }
+
+        .countdown-item {
+            text-align: center;
+        }
+
+        .countdown-number {
+            font-size: 3em;
+            font-weight: 300;
+            color: #ff2d55;
+            letter-spacing: 3px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .countdown-label {
+            font-size: 0.8em;
+            letter-spacing: 2px;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out 1s backwards;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border: 1px solid #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            border-color: #ff2d55;
+            color: #ff2d55;
+            transform: translateY(-5px);
+        }
+
+        .notify-form {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out 1.2s backwards;
+        }
+
+        .notify-input {
+            flex: 1;
+            padding: 16px 24px;
+            background: transparent;
+            border: 1px solid #333;
+            color: #fff;
+            font-size: 0.85em;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            font-weight: 300;
+        }
+
+        .notify-input::placeholder {
+            color: #666;
+        }
+
+        .notify-input:focus {
+            outline: none;
+            border-color: #ff2d55;
+        }
+
+        .notify-button {
+            padding: 16px 32px;
+            background: transparent;
+            border: 1px solid #ff2d55;
+            color: #ff2d55;
+            font-size: 0.75em;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 300;
+        }
+
+        .notify-button:hover {
+            background: #ff2d55;
+            color: #fff;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-message {
+            display: none;
+            color: #ff2d55;
+            font-size: 0.9em;
+            letter-spacing: 2px;
+            margin-top: 20px;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.5em;
+                letter-spacing: 10px;
+            }
+
+            .subtitle {
+                font-size: 0.9em;
+                letter-spacing: 6px;
+                margin-bottom: 40px;
+            }
+
+            .coming-soon {
+                font-size: 1.3em;
+                letter-spacing: 4px;
+            }
+
+            .message {
+                font-size: 0.9em;
+                margin-bottom: 40px;
+            }
+
+            .countdown {
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+
+            .countdown-number {
+                font-size: 2em;
+            }
+
+            .countdown-label {
+                font-size: 0.7em;
+            }
+
+            .notify-form {
+                flex-direction: column;
+                padding: 0 20px;
+            }
+
+            .notify-button {
+                width: 100%;
+            }
+
+            .accent-circle:nth-child(1) {
+                width: 250px;
+                height: 250px;
+            }
+
+            .accent-circle:nth-child(2) {
+                width: 200px;
+                height: 200px;
+            }
+
+            .accent-circle:nth-child(3) {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-pattern"></div>
+    <div class="accent-circle"></div>
+    <div class="accent-circle"></div>
+    <div class="accent-circle"></div>
+
+    <div class="container">
+        <h1 class="logo">LA PAMPARA</h1>
+        <p class="subtitle">JOYAS</p>
+        
+        <h2 class="coming-soon">Próximamente</h2>
+        <p class="message">
+            Estamos creando algo extraordinario para ti.<br>
+            Nuestra nueva experiencia de lujo estará disponible muy pronto.
+        </p>
+
+        <div class="countdown">
+            <div class="countdown-item">
+                <span class="countdown-number" id="days">00</span>
+                <span class="countdown-label">Días</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="hours">00</span>
+                <span class="countdown-label">Horas</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="minutes">00</span>
+                <span class="countdown-label">Minutos</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="seconds">00</span>
+                <span class="countdown-label">Segundos</span>
+            </div>
+        </div>
+
+        <div class="social-links">
+            <a href="https://wa.me/573001234567" target="_blank" class="social-link" title="WhatsApp">📱</a>
+            <a href="mailto:lapamparajoyas@gmail.com" class="social-link" title="Email">📧</a>
+            <a href="#" class="social-link" title="Instagram">📷</a>
+        </div>
+
+        <form class="notify-form" onsubmit="handleNotify(event)">
+            <input 
+                type="email" 
+                class="notify-input" 
+                placeholder="Tu correo electrónico" 
+                required
+                id="emailInput"
+            >
+            <button type="submit" class="notify-button">Notificarme</button>
+        </form>
+        <p class="success-message" id="successMessage">¡Gracias! Te notificaremos cuando estemos listos ✨</p>
+    </div>
+
+    <script>
+        // Countdown timer - Establecer fecha de lanzamiento (ejemplo: 30 días desde hoy)
+        const launchDate = new Date();
+        launchDate.setDate(launchDate.getDate() + 30); // Cambia esto a tu fecha real
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = launchDate.getTime() - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                document.querySelector('.countdown').innerHTML = '<p style="color: #ff2d55; font-size: 1.5em; letter-spacing: 4px;">¡YA DISPONIBLE!</p>';
+            }
+        }
+
+        const countdownInterval = setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        function handleNotify(event) {
+            event.preventDefault();
+            const email = document.getElementById('emailInput').value;
+            const successMessage = document.getElementById('successMessage');
+            
+            // Aquí puedes agregar la lógica para guardar el email
+            console.log('Email registrado:', email);
+            
+            // Mostrar mensaje de éxito
+            successMessage.classList.add('show');
+            document.getElementById('emailInput').value = '';
+            
+            // Ocultar mensaje después de 5 segundos
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
